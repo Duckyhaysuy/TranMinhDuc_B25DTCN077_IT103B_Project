@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/entries_manager.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/notification.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="../index.html" class="brand">
+                    <img src="../assets/images/logo.png" alt="logo" class="brand-logo" onerror="this.src='https://via.placeholder.com/28'">
+                    <span class="brand-text">RIKKEI_EDU_BLOG</span>
+                </a>
+            </div>
+
+            <div class="header-right">
+                <div class="icons">
+                    <button class="icon-btn" aria-label="messages"><i class="fa-regular fa-envelope"></i><span class="icon-badge">2</span></button>
+                    <button class="icon-btn" aria-label="notifications"><i class="fa-regular fa-bell"></i></button>
+                </div>
+
+                <div class="profile" id="profileMenu">
+                    <img src="https://i.pravatar.cc/40" alt="avatar" class="profile-avatar">
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-info">
+                            <img src="https://i.pravatar.cc/64" alt="avatar">
+                            <div>
+                                <div class="name">Rikkei</div>
+                                <div class="email">rikkei@gmail.com</div>
+                            </div>
+                        </div>
+                        <ul class="profile-links">
+                            <li><a href="#" data-action="view-profile">View profile</a></li>
+                            <li><a href="#" data-action="update-picture">Update profile picture</a></li>
+                            <li><a href="#" data-action="change-password">Change password</a></li>
+                            <li><a href="#" data-action="logout">Log out</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide panel for profile actions -->
+    <div id="slidePanel" class="slide-panel" aria-hidden="true">
+        <div class="panel-inner">
+            <button class="panel-close" id="panelClose">×</button>
+            <div id="panelContent" class="panel-content">
+                <!-- dynamic content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container" id="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="../pages/user_manager.html" id="btnManageUsers">
+                <i class="fa-solid fa-users"></i> Manage Users
+            </a>
+
+            <a href="../pages/entries_manager.html" id="btnManageEntries">
+                <i class="fa-solid fa-table-list"></i> Manage Entries
+            </a>
+
+            <a href="../pages/article_manager.html" id="btnManageArticle">
+                <i class="fa-solid fa-newspaper"></i> Manage Article
+            </a>
+
+            <a href="../pages/login.html" id="btnLogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Log out
+            </a>
+
+        </aside>
+
+        <!-- CONTENT -->
+<main class="content-wrapper">
+
+    <!-- SEARCH SECTION -->
+    <div class="search-section">
+        <!-- SEARCH BOX -->
+        <div class="search-box" id="searchBox">
+            <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
+            <input type="text" id="searchInput" placeholder="Search Article Categories">
+        </div>
+    </div>
+
+    <!-- MANAGE CATEGORIES SECTION -->
+<div class="categories-wrapper">
+    <div class="categories-content">
+        <h3 id="pageTitle">📂 Manage Categories</h3>
+
+            <!-- Add article button removed -->
+
+        <!-- ADD CATEGORY FORM -->
+        <div class="add-category" id="addCategoryForm">
+            <label for="categoryInput" id="categoryLabel">Category Name:</label>
+            <input type="text" id="categoryInput" placeholder="Enter category name">
+            <button id="addBtn">Add Category</button>
+        </div>
+
+        <!-- CATEGORY LIST -->
+        <div class="category-list-header" id="categoryListHeader">
+            📋 Category List
+        </div>
+
+        <table class="category-table" id="categoryTable">
+            <thead id="tableHead">
+                <tr id="tableHeaderRow">
+                    <th id="colNumber">#</th>
+                    <th id="colCategoryName">Category Name</th>
+                    <th id="colActions">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="categoryBody">
+                <!-- JavaScript sẽ thêm dữ liệu vào đây -->
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <div class="pagination" style="margin-top:12px; display:flex; align-items:center; gap:12px; justify-content:space-between;">
+            <button id="prevBtnEntries" class="page-btn">&lt; Previous</button>
+            <div id="pagesEntries" class="page-numbers"></div>
+            <button id="nextBtnEntries" class="page-btn">Next &gt;</button>
+        </div>
+
+        <!-- Articles section removed per request -->
+    </div>
+</div>
+
+</main>
+
+
+    </div>
+
+<script src="../js/header.js"></script>
+<script src="../js/notification.js"></script>
+<script src="../js/entries_manager.js"></script>
+</body>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="editBackdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+        <h3 id="editTitle">Chỉnh sửa chủ đề</h3>
+        <div class="modal-body">
+            <label for="editNameInput">Tên chủ đề</label>
+            <input type="text" id="editNameInput" placeholder="Nhập tên chủ đề">
+        </div>
+        <div class="modal-actions">
+            <button id="editSaveBtn" class="btn primary">Lưu</button>
+            <button id="editCancelBtn" class="btn">Hủy</button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div id="deleteModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="deleteBackdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+        <h3 id="deleteTitle">Xác nhận xóa</h3>
+        <div class="modal-body">
+            <p>Bạn có chắc chắn muốn xóa chủ đề này không?</p>
+        </div>
+        <div class="modal-actions">
+            <button id="deleteConfirmBtn" class="btn danger">Xóa</button>
+            <button id="deleteCancelBtn" class="btn">Hủy</button>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

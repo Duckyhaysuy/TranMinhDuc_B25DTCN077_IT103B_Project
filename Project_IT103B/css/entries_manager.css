@@ -1,0 +1,377 @@
+* {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: Arial, sans-serif;
+          background: #FAFAFB;
+      }
+
+      header {
+          height: 55px;
+          background: white;
+          border-bottom: 1px solid #ddd;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 0 12px;
+      }
+
+      .top-right {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+      }
+
+      .top-right img {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+      }
+
+    /* Header shared styles (brand, icons, profile) */
+    .header-inner { width:100%; max-width:none; margin:0; display:flex; align-items:center; justify-content:space-between; gap:12px; position: relative; padding: 0 18px; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; }
+    .brand-logo { width:28px; height:28px; border-radius:6px; object-fit:cover; }
+    .brand-text { font-weight:700; color:#0f172a; }
+    .header-right { display:flex; align-items:center; gap:12px; }
+    .icons { display:flex; gap:10px; align-items:center; }
+    .icon-btn { position: relative; background: transparent; border: none; cursor: pointer; color: #374151; font-size: 18px; padding: 6px; border-radius: 8px; }
+    .icon-btn:hover { background: #f8fafc; }
+    .icon-badge { position: absolute; top: -4px; right: -4px; background: #ef4444; color: white; font-size: 11px; padding: 2px 6px; border-radius: 999px; }
+
+    .profile { position: relative; }
+    .profile-avatar { width:40px; height:40px; border-radius:50%; cursor:pointer; }
+    .profile-dropdown { position:absolute; right:0; top:52px; width:220px; background:#fff; border-radius:10px; box-shadow:0 10px 30px rgba(2,6,23,0.12); display:none; overflow:hidden; z-index:30; }
+    .profile-dropdown::before { content:""; position:absolute; top:-8px; right:16px; width:12px; height:12px; background:#fff; transform:rotate(45deg); box-shadow: -3px -3px 6px rgba(2,6,23,0.03); }
+    .profile-info { display:flex; gap:10px; align-items:center; padding:12px; border-bottom:1px solid #f1f5f9; }
+    .profile-info img { width:48px; height:48px; border-radius:50%; }
+    .profile-info .name { font-weight:700; }
+    .profile-info .email { font-size:13px; color:#6b7280; }
+    .profile-links { list-style:none; margin:0; padding:8px 0; }
+    .profile-links li { padding:8px 14px; }
+    .profile-links li a { text-decoration:none; color:#0f172a; display:block; }
+    .profile-links li:hover { background:#f9fafb; }
+    .profile.open .profile-dropdown { display:block; }
+
+    /* slide-panel used by header.js */
+    .slide-panel { position:fixed; right:0; top:0; height:100%; width:0; overflow:visible; pointer-events:none; transition:width 240ms ease; z-index:60; }
+    .slide-panel[aria-hidden="false"] { width:420px; pointer-events:auto; }
+    .slide-panel .panel-inner { height:100%; background:#fff; box-shadow:-20px 0 40px rgba(2,6,23,0.12); width:420px; display:flex; flex-direction:column; }
+    .panel-close { background:transparent; border:none; font-size:26px; line-height:1; padding:12px 16px; text-align:right; cursor:pointer; color:#374151; }
+    .panel-content { padding:16px; overflow:auto; }
+    .panel-content h3 { margin-bottom:8px; font-size:18px; }
+    .panel-content p { color:#6b7280; margin-bottom:12px; }
+
+    /* Panel content improvements */
+    .panel-content .profile-card { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+    .panel-content .avatar-preview { width:64px; height:64px; border-radius:10px; object-fit:cover; }
+    .panel-content .avatar-preview.large { width:96px; height:96px; border-radius:12px; }
+    .panel-content .profile-meta h3 { margin:0; font-size:16px; }
+    .panel-content .profile-meta .email { margin:4px 0 0 0; color:#6b7280; font-size:13px; }
+    .panel-content .muted { color:#6b7280; font-size:13px; margin-bottom:12px; }
+    .panel-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+    .btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; background:#f3f4f6; color:#111827; }
+    .btn.primary { background:#2563eb; color:white; }
+    .btn.ghost { background:transparent; color:#374151; border:1px solid #e6eefc; }
+    .form-row { margin-bottom:12px; }
+    .form-row label { display:block; font-size:13px; margin-bottom:6px; color:#374151; }
+    .form-row input[type="text"], .form-row input[type="email"], .form-row input[type="password"] { width:100%; padding:10px 12px; border:1px solid #e6eefc; border-radius:8px; }
+    .update-pic { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+    .file-row input[type="file"] { font-size:14px; }
+
+      .container {
+          display: flex;
+          padding: 5px 40px;
+          gap: 30px;
+      }
+
+      .sidebar {
+        margin-top:35px;
+      }
+
+      .sidebar a {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          width: 100%;
+          padding: 10px;
+          border-radius: 6px;
+          background: #e0ecff;
+          text-decoration: none;
+          color: blue;
+          margin-top: 18px;
+          font-weight: 600;
+          box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+      }
+
+
+      /* icon */
+      .sidebar i {
+          width: 25px;
+          color: white;
+          background-color: rgb(255, 61, 13);
+          border: 1px solid orange;
+      }
+
+      /* Wrapper để phân biệt search và content */
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* khoảng cách giữa search và manage categories */
+    flex: 1;
+    margin: 12px 0 28px 0;
+    align-items: center;
+}
+
+/* Search section riêng biệt */
+.search-section {
+    background: white;
+    padding: 10px 14px;
+    width: 640px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+    border: 1px solid #eef2ff;
+    margin: 8px auto 0 auto;
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+
+#searchInput {
+    flex: 1;
+    outline: none;
+    border: none;
+    font-size: 14px;
+}
+
+/* Manage Categories wrapper: khối trắng kéo dài hết */
+.categories-wrapper {
+    width: 100%;       /* kéo dài hết chiều ngang */
+    padding: 0;        /* wrapper chỉ bọc ngoài */
+}
+
+/* Nội dung bên trong categories */
+.categories-content {
+    padding: 26px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.06);
+    max-width: 980px;
+    width: 100%;
+}
+
+.add-article-btn {
+    padding: 8px 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight:600;
+}
+.add-article-btn:hover { background:#1e40af }
+
+/* Tiêu đề Manage Categories */
+#pageTitle {
+    display: flex;
+    justify-content: center; /* căn giữa theo chiều ngang */
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+
+/* Form thêm category */
+.add-category { margin-bottom: 18px; }
+.add-category label { display:block; margin-bottom:8px; font-weight:500; }
+.add-category .form-row { display:flex; gap:12px; align-items:center; }
+#categoryInput { flex:1; padding:12px; border:1px solid #e6eefc; border-radius:8px; font-size:15px; }
+#addBtn { padding:10px 16px; background:#22c55e; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:600; }
+#addBtn:hover { background:#16a34a; }
+
+/* Bảng category */
+.category-list-header { font-weight:700; margin-bottom:12px; font-size:15px; }
+.category-table { width:100%; border-radius:8px; overflow:hidden; }
+.category-table th, .category-table td { padding:12px 14px; border-bottom:1px solid #f1f5f9; text-align:left; vertical-align:middle; }
+.category-table th { background:#ffffff; color:#6b7280; font-weight:600; font-size:13px; }
+
+/* Action buttons for each row */
+.edit-btn,
+.delete-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+}
+.edit-btn { background: #eef2ff; color: #1e40af; }
+.edit-btn:hover { background: #e0e7ff; }
+.delete-btn { background: #fff1f2; color: #b91c1c; }
+.delete-btn:hover { background: #fee2e2; }
+
+/* Modal base styles */
+.modal { display: none; }
+.modal[aria-hidden="false"] { display: block; position: fixed; inset: 0; z-index: 120; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.45); }
+.modal-content { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; width: 420px; max-width: 92%; border-radius: 12px; box-shadow: 0 12px 40px rgba(2,6,23,0.2); z-index: 130; padding: 18px; }
+.modal-content h3 { margin: 0 0 10px; }
+.modal-body { margin-bottom: 12px; }
+.modal-body label { display:block; margin-bottom:6px; font-weight:600; }
+.modal-body input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e6eefc; }
+.modal-actions { display:flex; justify-content:flex-end; gap:8px; }
+.btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; background:#f3f4f6; color:#111827; }
+.btn.primary { background:#2563eb; color:white; }
+.btn.danger { background:#ef4444; color:white; }
+
+/* small responsive tweak */
+@media (max-width:480px) {
+    .modal-content { width: 92%; padding: 14px; }
+}
+
+/* Pagination buttons - match user_manager styles */
+.pagination { margin-top: 20px; display:flex; justify-content:space-between; align-items:center; }
+.pagination .page-btn { padding:8px 14px; border-radius:8px; border:1px solid #e6eefc; background:white; cursor:pointer; }
+.page-numbers { display:flex; gap:8px; align-items:center; }
+.page-numbers .page { width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background:#fff; border:1px solid #eef2ff; color:#6b7280; cursor:pointer; }
+.page-numbers .page.active { background:#f5f3ff; color:#7c3aed; border-color:transparent; }
+
+/* ===================== FIX CHUNG ===================== */
+
+/* bỏ lệch cứng */
+.search-section {
+    margin-left: 0;
+    width: 100%;
+}
+
+/* canh giữa nội dung đẹp hơn */
+.categories-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* cho input + table linh hoạt */
+.add-category input,
+#addBtn,
+.category-table,
+#pageTitle {
+    width: 100%;
+}
+
+
+/* ===================== RESPONSIVE 1024px ===================== */
+@media screen and (max-width: 1024px) {
+
+    .container {
+        padding: 10px 20px;
+        gap: 20px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .sidebar a {
+        font-size: 14px;
+    }
+
+    .content-wrapper {
+        margin: 20px 0;
+    }
+
+    .categories-content {
+        padding: 20px;
+    }
+
+    .search-section {
+        width: 100%;
+    }
+}
+
+
+/* ===================== RESPONSIVE 768px ===================== */
+@media screen and (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    /* sidebar giống bài trước */
+    .sidebar {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .sidebar a {
+        flex: 1 1 calc(50% - 10px);
+        justify-content: center;
+        margin-top: 0;
+    }
+
+    .content-wrapper {
+        margin: 0;
+    }
+
+    .search-section {
+        width: 100%;
+    }
+
+    .category-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+
+/* ===================== RESPONSIVE 480px ===================== */
+@media screen and (max-width: 480px) {
+
+    header {
+        padding: 0 15px;
+    }
+
+    .top-right {
+        gap: 12px;
+    }
+
+    .sidebar {
+        flex-direction: column;
+    }
+
+    .sidebar a {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    #pageTitle {
+        font-size: 16px;
+    }
+
+    .add-category input,
+    #addBtn {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .category-table th,
+    .category-table td {
+        font-size: 12px;
+        padding: 6px;
+    }
+}

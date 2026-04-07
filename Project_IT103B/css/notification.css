@@ -1,0 +1,32 @@
+/* Notification (toast) styles */
+#notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+.notification {
+  min-width: 240px;
+  max-width: 360px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .18s ease, transform .18s ease;
+  font-size: 14px;
+}
+.notification.show { opacity: 1; transform: translateY(0); }
+.notification.success { background: linear-gradient(90deg,#2ecc71,#27ae60); }
+.notification.error { background: linear-gradient(90deg,#ff6b6b,#e63946); }
+.notification.info { background: linear-gradient(90deg,#4dabf7,#3b82f6); }
+.notification .close-btn {
+  float: right;
+  margin-left: 8px;
+  cursor: pointer;
+  opacity: 0.85;
+}

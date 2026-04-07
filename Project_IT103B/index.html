@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html la`       ``787="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIKKEI_EDU_BLOG</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-chip"><i class="fa-solid fa-microchip"></i></span>
+            RIKKEI_EDU_BLOG
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for articles">
+            <button class="logo-search"><i class="fa-solid fa-magnifyi`8787878787878787878787878787878787878787878768888888888888888686868686868888-glass"></i></button>
+        </div>
+<!-- đổi -->
+        <div class="btnaction" id="authButtons">
+            <a href="./pages/register.html">
+                <button id="signupBtn">Sign Up</button>
+            </a>
+            <a href="./pages/login.html">
+                <button id="signinBtn">Sign In</button>
+            </a>
+        </div>
+
+        
+    </header>
+
+    <div class="main-content">
+
+        <!-- Recent Blog Posts -->
+        <section class="section recent-section">
+            <h2 class="section-title">Recent blog posts</h2>
+            <div class="recent-grid">
+
+                <!-- Large Post -->
+                <div class="recent-large">
+                    <div class="post-card large">
+                        <img src="./assets/images/index1.jpg" alt="">
+                        <div class="post-info">
+                            <span class="date">Date: 2025-02-25</span>
+                            <h3>A Productive Day at Work</h3>
+                            <p>Today was a really productive day at work. I managed to finish a report ahead of schedule
+                                and received positive feedback from my manager.</p>
+                            <div class="name-content">
+                                <div class="left">
+                                    <button class="name-blog-1">Daily Journal</button>
+                                    <span class="category-translate">Nhật ký học tập</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Small Posts -->
+                <div class="recent-small">
+                    <div class="post-card small">
+                        <img src="./assets/images/index2.jpg" alt="">
+                        <div class="post-info">
+                            <span class="date">Date: 2025-02-24</span>
+                            <h3>My First Job Interview Experience</h3>
+                            <p>I had my first job interview today. I was nervous at first, but as the conversation went
+                                on, I felt more confident.</p>
+                            <div class="name-content">
+                                <div class="left">
+                                    <button class="name-blog-2">Work & Career</button>
+                                    <span class="category-translate">Nhật ký trải nghiệm-học qua đời sông</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-card small">
+                        <img src="./assets/images/index3.jpg" alt="">
+                        <div class="post-info">
+                            <span class="date">Date: 2025-02-23</span>
+                            <h3>Overthinking Everything</h3>
+                            <p>Lately, I have been overthinking everything, from small decisions to bigger life choices.
+                                I know I should trust myself.</p>
+                            <div class="name-content">
+                                <div class="left">
+                                    <button class="name-blog-3">Personal Thoughts</button>
+                                    <span class="category-translate">Suy nghĩ cá nhân</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Blog Posts -->
+        <section class="section">
+            <!-- SECTION HEADER -->
+            <div class="section-header">
+                <div class="categories">
+                    <a href="#" class="active-1">All blog posts</a>
+                    <a href="#" class="active-2">All my posts</a>
+                </div>
+                <div class="categories">
+                    <a href="#">Daily Journal</a>
+                    <a href="#">Work & Career</a>
+                    <a href="#">Personal Thoughts</a>
+                    <a href="#">Emotions & Feelings</a>
+                </div>
+            </div>
+
+            <!-- BLOG LIST -->
+        <div class="blog-list" id="blogList">
+
+            <!-- CARD 1 -->
+            <div class="blog-card" id="blog-1">
+                <img src="./assets/images/index1.jpg" id="img-1">
+
+                <div class="blog-content">
+                    <p id="date">Date : 2025 - 02 - 25</p>
+
+                    <div class="date">
+                        <h3 id="title-1">A Productive Day At Work</h3>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+
+                    <p class="op" id="desc-1">Today was a really productive day at work. I managed to finish a report
+                        ahead of schedule and received positive feedback from my manager.</p>
+
+                    <div class="name-content">
+                        <div class="left">
+                            <button class="name-blog-1" id="category-1">Daily Journal</button>
+                            <span class="category-translate">Nhật ký học tập</span>
+                        </div>
+                        <div class="right">
+                            <button class="edit" id="edit-1">Edit your post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="blog-card" id="blog-2">
+                <img src="./assets/images/index2.jpg" id="img-2">
+
+                <div class="blog-content">
+                    <p id="date">Date : 2025 - 02 - 24</p>
+
+                    <div class="date">
+                        <h3 id="title-2">My First Job Interview Experience</h3>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+
+                    <p class="op" id="desc-2">I had my first job interview today! I was nervous at first, but as the
+                        conversation went on, I felt more confident. </p>
+
+                    <div class="name-content">
+                        <div class="left">
+                            <button class="name-blog-2" id="category-2">Work & Career</button>
+                            <span class="category-translate">Nhật ký trải nghiệm-học qua đời sông</span>
+                        </div>
+                        <div class="right">
+                            <button class="edit" id="edit-2">Edit your post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="blog-card" id="blog-3">
+                <img src="./assets/images/index3.jpg" id="img-3">
+
+                <div class="blog-content">
+                    <p id="date">Date : 2025 - 02 - 23</p>
+
+                    <div class="date">
+                        <h3 id="title-3">Overthinking Everything</h3>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+
+                    <p class="op" id="desc-3">Lately, I have been overthinking everything, from small decisions to
+                        bigger life choices.I know I should trust myself</p>
+
+                    <div class="name-content">
+                        <div class="left">
+                            <button class="name-blog-3" id="category-3">Personal Thoughts</button>
+                            <span class="category-translate">Suy nghĩ cá nhân</span>
+                        </div>
+                        <div class="right">
+                            <button class="edit" id="edit-3">Edit your post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="blog-card" id="blog-4">
+                <img src="./assets/images/index4.jpg" id="img-4">
+
+                <div class="blog-content">
+                    <p id="date">Date : 2025 - 02 - 16</p>
+
+                    <div class="date">
+                        <h3 id="title-4">How collaboration makes us better designers</h3>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+
+                    <p class="op" id="desc-4">Collaboration can make our teams stronger, and our individual designs
+                        better.</p>
+
+                    <div class="name-content">
+                        <div class="left">
+                            <button class="name-blog-4" id="category-4">Work & Career</button>
+                            <span class="category-translate">Nhật ký trải nghiệm-học qua đời sông</span>
+                        </div>
+                        <div class="right">
+                            <button class="edit" id="edit-4">Edit your post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div class="blog-card" id="blog-5">
+                <img src="./assets/images/index5.jpg" id="img-5">
+
+                <div class="blog-content">
+                    <p id="date">Date : 2025 - 02 - 05</p>
+
+                    <div class="date">
+                        <h3 id="title-5">Podcast: Creating a better CX Community</h3>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+
+                    <p class="op" id="desc-5">Starting a community doesn’t need to be complicated, but how do you get
+                        star?</p>
+
+                    <div class="name-content">
+                        <div class="left">
+                            <button class="name-blog-5" id="category-5">Emotions & Feelings</button>
+                            <span class="category-translate">Cảm xúc & Tâm trạng</span>
+                        </div>
+                        <div class="right">
+                            <button class="edit" id="edit-5">Edit your post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 6 -->
+            <div class="blog-card" id="blog-6">
+                <img src="./assets/images/index6.jpg" id="img-6">
+
+                <div class="blog-content">
+                    <p id="date">Date : 2025 - 02 - 15</p>
+
+                    <div class="date">
+                        <h3 id="title-6">Our top 10 Javascript frameworks to use</h3>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+
+                    <p class="op" id="desc-6">JavaScript frameworks make development easy with extensive features and
+                        functionalities.</p>
+
+                    <div class="name-content">
+                        <div class="left">
+                            <button class="name-blog-6" id="category-6">Work & Career</button>
+                            <span class="category-translate">Nhật ký trải nghiệm-học qua đời sông</span>
+                        </div>
+                        <div class="right">
+                            <button class="edit" id="edit-6">Edit your post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="prev">← Previous</a>
+                <div class="page-numbers">
+                    <span class="active">1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
+                    <span>5</span>
+                    <span>6</span>
+                    <span>7</span>
+                    <span>8</span>
+                    <span>9</span>
+                    <span>10</span>
+                </div>
+                <a href="#" class="next">Next →</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h1>MY BLOG</h1>
+                </div>
+
+                <div class="footer-column about">
+                    <h4>About Rareblocks</h4>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta
+                        lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Features</a>
+                    <a href="#">Works</a>
+                    <a href="#">Career</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Help</h4>
+                    <a href="#">Customer Support</a>
+                    <a href="#">Delivery Details</a>
+                    <a href="#">Term & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="#">Free eBooks</a>
+                    <a href="#">Development Tutorial</a>
+                    <a href="#">How to - Blog</a>
+                    <a href="#">Youtube Playlist</a>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+<script type="module" src="./js/index.js"></script>
+<script src="./js/notification.js"></script>
+</body>
+
+</html>
